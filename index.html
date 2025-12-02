@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday to my special one 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lavender:#E6E6FA;
+    --lavender-2:#D9D4F7;
+    --lavender-3:#CDB4FF;
+    --lavender-4:#B79BEF;
+    --lavender-deep:#967BB6;
+    --white:#ffffff;
+    --ink:#473B63;
+    --ink-soft:#6C5E8D;
+    --card-bg: rgba(255,255,255,0.75);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 1000px at 120% -10%, var(--lavender-3) 0%, transparent 40%),
+      radial-gradient(900px 900px at -10% 110%, var(--lavender-2) 0%, transparent 40%),
+      linear-gradient(180deg, var(--white), var(--lavender) 120%);
+    overflow-x:hidden;
+  }
+
+  /* Subtle lavender flower pattern overlay via inline SVG */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url('data:image/svg+xml;utf8,\
+    <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">\
+      <defs>\
+        <radialGradient id="g" cx="50%" cy="50%" r="60%">\
+          <stop offset="0%" stop-color="%23FFFFFF" stop-opacity="0.9"/>\
+          <stop offset="100%" stop-color="%23E6E6FA" stop-opacity="0.9"/>\
+        </radialGradient>\
+        <g id="flower">\
+          <circle cx="0" cy="0" r="6" fill="%23B79BEF" />\
+          <g fill="%23CDB4FF">\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" />\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(45)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(90)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(135)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(180)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(225)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(270)"/>\
+            <ellipse cx="0" cy="-16" rx="7" ry="16" transform="rotate(315)"/>\
+          </g>\
+        </g>\
+      </defs>\
+      <rect width="320" height="320" fill="url(%23g)" opacity="0.25"/>\
+      <g opacity="0.12">\
+        <use href="%23flower" x="60"  y="60"/>\
+        <use href="%23flower" x="260" y="40" transform="rotate(15 260 40)"/>\
+        <use href="%23flower" x="100" y="220" transform="rotate(30 100 220)"/>\
+        <use href="%23flower" x="280" y="220" transform="rotate(-20 280 220)"/>\
+        <use href="%23flower" x="40"  y="280" transform="rotate(-10 40 280)"/>\
+        <use href="%23flower" x="160" y="140" transform="rotate(45 160 140)"/>\
+      </g>\
+    </svg>');
+    background-size:320px 320px;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+
+  .wrap{
+    min-height:100%;
+    display:grid;
+    place-items:center;
+    padding:48px 18px 72px;
+  }
+
+  .card{
+    width:min(920px, 92vw);
+    background:var(--card-bg);
+    border:1px solid rgba(150,123,182,0.25);
+    border-radius:20px;
+    box-shadow:
+      0 10px 30px rgba(150,123,182,0.18),
+      0 2px 10px rgba(0,0,0,0.05);
+    backdrop-filter: blur(8px);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .ribbon{
+    position:absolute; inset:auto -20px 0 auto;
+    top:-24px;
+    transform:rotate(35deg);
+    background:linear-gradient(135deg, var(--lavender-4), var(--lavender-2));
+    color:#fff; font-weight:600;
+    padding:8px 48px; border-radius:8px;
+    box-shadow:0 8px 18px rgba(150,123,182,0.25);
+    letter-spacing:0.5px;
+  }
+
+  header{
+    padding:38px 28px 0;
+    text-align:center;
+  }
+  h1{
+    margin:0 0 10px;
+    font-size:clamp(28px, 5vw, 48px);
+    color:var(--ink);
+    letter-spacing:0.3px;
+  }
+  .sub{
+    font-weight:500;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+    font-size:clamp(16px, 2.3vw, 20px);
+  }
+  .to-line{
+    margin:10px 0 22px;
+    font-size:clamp(16px, 2.2vw, 18px);
+    color:var(--ink-soft);
+  }
+
+  main{
+    display:grid;
+    gap:22px;
+    padding:24px 28px 34px;
+  }
+
+  .hero{
+    display:grid; gap:18px;
+    grid-template-columns: 1fr;
+    align-items:center;
+  }
+  .bubble{
+    background:linear-gradient(180deg, #fff, var(--lavender));
+    border:1px solid rgba(150,123,182,0.2);
+    padding:20px;
+    border-radius:16px;
+  }
+  .message{
+    font-size:clamp(16px, 2.4vw, 19px);
+    line-height:1.6;
+  }
+
+  .cta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:6px;
+  }
+  button{
+    appearance:none; border:0; cursor:pointer;
+    padding:10px 14px; border-radius:12px;
+    font-weight:600; font-size:15px;
+    color:#fff;
+    background:linear-gradient(135deg, var(--lavender-deep), var(--lavender-4));
+    box-shadow:0 6px 14px rgba(150,123,182,0.3);
+  }
+  button.secondary{
+    color:var(--ink);
+    background:#fff;
+    border:1px solid rgba(150,123,182,0.25);
+  }
+
+  footer{
+    display:flex; justify-content:space-between; align-items:center;
+    gap:12px; padding:14px 18px 20px; border-top:1px dashed rgba(150,123,182,0.35);
+    background:linear-gradient(0deg, rgba(230,230,250,0.4), rgba(230,230,250,0));
+  }
+  .from{ font-weight:500; color:var(--ink-soft); }
+
+  /* Edit mode highlighting */
+  [contenteditable="true"], [contenteditable="plaintext-only"]{
+    outline:2px dashed rgba(150,123,182,0.45);
+    outline-offset:2px;
+    border-radius:8px;
+  }
+
+  /* Floating settings */
+  .panel{
+    position:fixed; right:16px; bottom:16px;
+    background:#fff; border:1px solid rgba(150,123,182,0.3);
+    border-radius:16px; padding:12px;
+    box-shadow:0 10px 26px rgba(150,123,182,0.28);
+    display:flex; align-items:center; gap:8px;
+    z-index:10;
+  }
+  .panel label{ font-size:14px; color:var(--ink-soft); }
+  .panel input[type="color"]{ width:36px; height:36px; border:0; padding:0; background:none }
+  .panel .toggle{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--lavender);
+    border:1px solid rgba(150,123,182,0.35);
+    color:var(--ink);
+    padding:8px 12px; border-radius:999px; font-weight:600; cursor:pointer;
+  }
+  .panel small{ color:var(--ink-soft); }
+
+  /* Decorative SVG inside card */
+  .floral{
+    position:absolute; inset:auto 0 0 0; height:120px; pointer-events:none; opacity:0.45;
+  }
+
+  @media (min-width:860px){
+    main{ padding:18px 34px 34px }
+    .hero{
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <span class="ribbon">With love 💜</span>
+
+      <header>
+        <h1 data-edit id="headline">Happy Birthday to my special one</h1>
+        <p class="sub">Celebrating you today and always.</p>
+        <p class="to-line">To: <span data-edit id="toName">My Special One</span></p>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="bubble">
+            <p class="message" data-edit id="msg1">
+              May your day be filled with laughter, warm hugs, and all the little moments that make you smile.
+            </p>
+            <p class="message" data-edit id="msg2">
+              You light up every room you enter—today, the world shines just for you.
+            </p>
+            <div class="cta">
+              <button type="button" id="toggleEdit">✏️ Edit mode</button>
+              <button type="button" class="secondary" id="downloadBtn">⬇️ Download page</button>
+            </div>
+          </div>
+
+          <div class="bubble">
+            <figure style="margin:0;text-align:center">
+              <svg viewBox="0 0 320 260" width="100%" height="auto" role="img" aria-label="Lavender flowers illustration">
+                <defs>
+                  <linearGradient id="stem" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#6BA16B"/>
+                    <stop offset="100%" stop-color="#3D7A3D"/>
+                  </linearGradient>
+                  <linearGradient id="petal" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#CDB4FF"/>
+                    <stop offset="100%" stop-color="#967BB6"/>
+                  </linearGradient>
+                </defs>
+                <!-- stems -->
+                <path d="M40,250 C70,220 80,180 90,120" stroke="url(#stem)" stroke-width="4" fill="none"/>
+                <path d="M120,250 C130,210 150,170 170,110" stroke="url(#stem)" stroke-width="4" fill="none"/>
+                <path d="M220,250 C215,210 220,170 240,100" stroke="url(#stem)" stroke-width="4" fill="none"/>
+                <!-- lavender florets -->
+                <g fill="url(#petal)" opacity="0.95">
+                  <!-- left spike -->
+                  <g transform="translate(90,120)">
+                    <circle r="10"/><circle cy="-18" r="9"/><circle cy="-34" r="8"/><circle cy="-50" r="7"/>
+                  </g>
+                  <!-- middle spike -->
+                  <g transform="translate(170,110)">
+                    <circle r="12"/><circle cy="-20" r="10"/><circle cy="-38" r="9"/><circle cy="-56" r="8"/><circle cy="-74" r="7"/>
+                  </g>
+                  <!-- right spike -->
+                  <g transform="translate(240,100)">
+                    <circle r="10"/><circle cy="-18" r="9"/><circle cy="-34" r="8"/><circle cy="-50" r="7"/>
+                  </g>
+                </g>
+              </svg>
+              <figcaption style="font-size:13px;color:var(--ink-soft)">Lavender blooms, for a lavender day.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <svg class="floral" viewBox="0 0 1200 160" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wave" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#E6E6FA"/>
+            <stop offset="100%" stop-color="#D9D4F7"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,80 C180,20 360,140 540,90 C720,40 900,120 1080,70 L1200,30 L1200,160 L0,160 Z" fill="url(#wave)" opacity="0.6"/>
+      </svg>
+
+      <footer>
+        <span class="from">From: <span data-edit id="fromName">Your Name</span></span>
+        <span class="from">Date: <span data-edit id="dateText">01 Dec 2025</span></span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Settings / Edit panel -->
+  <div class="panel" id="panel">
+    <button class="toggle" id="editSwitch">✏️ Edit Off</button>
+    <label>Accent</label>
+    <input type="color" id="colorPick" value="#967BB6" title="Change accent lavender">
+    <button class="secondary" id="resetBtn">Reset</button>
+  </div>
+
+<script>
+(function(){
+  const EDIT_KEY = "lavender_bday_site_v1";
+  const editables = Array.from(document.querySelectorAll("[data-edit]"));
+  const toggleBtn = document.getElementById("toggleEdit");
+  const editSwitch = document.getElementById("editSwitch");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const colorPick = document.getElementById("colorPick");
+
+  // Helpers
+  const setEditMode = (on) => {
+    editables.forEach(el => el.setAttribute("contenteditable", on ? "plaintext-only" : "false"));
+    document.body.classList.toggle("editing", on);
+    toggleBtn.textContent = on ? "✅ Editing…" : "✏️ Edit mode";
+    editSwitch.textContent = on ? "✅ Edit On" : "✏️ Edit Off";
+  };
+
+  const saveState = () => {
+    const payload = {
+      values: Object.fromEntries(editables.map(el => [el.id, el.innerHTML])),
+      theme: { accent: getComputedStyle(document.documentElement).getPropertyValue("--lavender-deep").trim() }
+    };
+    localStorage.setItem(EDIT_KEY, JSON.stringify(payload));
+  };
+
+  const loadState = () => {
+    try{
+      const raw = localStorage.getItem(EDIT_KEY);
+      if(!raw) return;
+      const data = JSON.parse(raw);
+      if(data && data.values){
+        for(const id in data.values){
+          const el = document.getElementById(id);
+          if(el) el.innerHTML = data.values[id];
+        }
+      }
+      if(data && data.theme && data.theme.accent){
+        setAccent(data.theme.accent);
+        colorPick.value = rgbOrHexToHex(data.theme.accent);
+      }
+    }catch(e){ /* ignore */ }
+  };
+
+  const setAccent = (hex) => {
+    document.documentElement.style.setProperty("--lavender-deep", hex);
+    document.documentElement.style.setProperty("--lavender-4", hex + ""); // keep gradient continuity
+  };
+
+  function rgbOrHexToHex(val){
+    if(/^#/.test(val)) return val;
+    // rgb(150, 123, 182) -> #967BB6
+    const m = val.match(/(d+),s*(d+),s*(d+)/);
+    if(!m) return "#967BB6";
+    return "#" + [m[1],m[2],m[3]].map(v => {
+      const h = parseInt(v,10).toString(16).toUpperCase();
+      return h.length===1 ? "0"+h : h;
+    }).join("");
+  }
+
+  // Events
+  toggleBtn.addEventListener("click", () => {
+    const on = !document.body.classList.contains("editing");
+    setEditMode(on);
+  });
+
+  editSwitch.addEventListener("click", () => {
+    const on = !document.body.classList.contains("editing");
+    setEditMode(on);
+  });
+
+  editables.forEach(el => {
+    el.addEventListener("input", saveState);
+    el.addEventListener("blur", saveState);
+  });
+
+  colorPick.addEventListener("input", (e) => {
+    setAccent(e.target.value);
+    saveState();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if(confirm("Reset all text and theme to defaults?")){
+      localStorage.removeItem(EDIT_KEY);
+      location.reload();
+    }
+  });
+
+  downloadBtn.addEventListener("click", () => {
+    // Temporarily turn off edit outlines for export
+    const wasEditing = document.body.classList.contains("editing");
+    if(wasEditing) setEditMode(false);
+    const html = "<!DOCTYPE html>
+" + document.documentElement.outerHTML;
+    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "happy-birthday.html";
+    document.body.appendChild(a);
+    a.click();
+    URL.revokeObjectURL(a.href);
+    a.remove();
+    if(wasEditing) setEditMode(true);
+  });
+
+  // Init
+  setEditMode(false);
+  loadState();
+})();
+</script>
+</body>
+</html>
